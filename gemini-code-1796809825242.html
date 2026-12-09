@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>這一年，我們走過的路｜大同區防疫志工足跡</title>
+<style>
+:root{--ink:#3f3a34;--muted:#8e867b;--paper:#f4efe6;--card:#fffdf9;--line:rgba(95,78,58,.12);--shadow:0 24px 90px rgba(72,58,40,.15)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink)}
+body{background:radial-gradient(circle at 50% -10%,#fffdf9 0,#f5efe5 52%,#e8dfd2 100%);overflow-x:hidden}
+header{padding:28px 4vw 12px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px}.eyebrow{font-size:12px;letter-spacing:.18em;color:#9a9186}.title{font-size:clamp(28px,4.2vw,54px);font-weight:700;letter-spacing:.06em;margin-top:6px}.subtitle{margin-top:7px;color:#877f76;font-size:14px;line-height:1.8}.counter{font-size:14px;color:#756d63;white-space:nowrap;font-variant-numeric:tabular-nums}
+main{width:min(1800px,96vw);margin:auto;padding:5px 0 46px}.stage{position:relative;min-height:78vh;border:1px solid var(--line);border-radius:32px;background:rgba(255,253,249,.72);box-shadow:var(--shadow);overflow:hidden;padding:clamp(14px,1.7vw,28px)}
+.map-card{display:none;min-height:76vh;grid-template-columns:minmax(150px,.18fr) minmax(0,3.4fr) minmax(120px,.16fr);gap:16px;align-items:center}.map-card.active{display:grid}
+.side{min-width:0;z-index:4}.side h2{font-size:clamp(25px,3.1vw,48px);margin:0 0 6px;letter-spacing:.04em}.side .sub{font-size:13px;color:#8b8379;line-height:1.9}.side .hint{margin-top:18px;font-size:11px;color:#a19a91;line-height:1.9}.right-hint{padding-right:8px}
+.map-wrap{min-width:0;min-height:72vh;height:74vh;display:flex;justify-content:center;align-items:center;overflow:visible}.map-frame{position:relative;display:inline-flex;justify-content:center;align-items:center;background:#fff;border-radius:14px;padding:6px;box-shadow:0 18px 52px rgba(60,48,34,.15);line-height:0;max-width:100%;max-height:74vh;overflow:hidden}.map-frame.landscape{width:min(68vw,1120px);height:min(72vh,760px);max-height:72vh}.map-frame.portrait{height:min(72vh,800px);max-width:62vw}.map-frame.square{width:min(64vw,950px);height:min(72vh,760px);max-height:72vh}
+.map-frame img.map-original{display:block;position:relative;z-index:0;width:100%;height:100%;object-fit:contain;opacity:0}
+.map-base{position:absolute!important;inset:6px;width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;object-fit:contain;z-index:1;transition:filter .6s ease}
+.map-frame.extracted .map-base{filter:saturate(.22) brightness(1.04) contrast(.95)}
+.route-canvas-box{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);z-index:2;pointer-events:none}
+.route-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .35s ease}
+.route-canvas.on{opacity:1;animation:routeGlow 1.25s ease-in-out 1}
+.route-canvas.persistent{opacity:1;filter:brightness(1.08) saturate(1.16) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(0 0 10px rgba(255,195,105,.35))}
+@keyframes routeGlow{0%{opacity:0;filter:brightness(1) saturate(1)}30%{opacity:1;filter:brightness(1.9) saturate(1.45) drop-shadow(0 0 8px rgba(255,255,255,.95)) drop-shadow(0 0 22px rgba(255,210,120,.8))}65%{filter:brightness(1.45) saturate(1.28) drop-shadow(0 0 11px rgba(255,255,255,.88)) drop-shadow(0 0 24px rgba(255,210,120,.55))}100%{opacity:1;filter:brightness(1.08) saturate(1.16) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(0 0 10px rgba(255,195,105,.35))}}
+.route-tag{position:absolute;z-index:8;left:50%;top:8%;transform:translate(-50%,-50%) scale(.95);opacity:0;white-space:nowrap;padding:7px 12px;border-radius:999px;background:rgba(255,253,249,.96);border:1px solid rgba(110,95,76,.15);box-shadow:0 10px 28px rgba(70,50,30,.13);font-size:12px;color:#655e57;transition:.35s}.route-tag.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.route-tag .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;box-shadow:0 0 0 4px rgba(255,255,255,.7),0 0 14px currentColor}
+.controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:15px;flex-wrap:wrap}.btn{border:1px solid rgba(100,85,70,.16);background:#fffdf8;color:#625a52;border-radius:999px;padding:10px 16px;font-size:13px;cursor:pointer;box-shadow:0 8px 25px rgba(80,60,40,.08)}.btn.primary{background:#4d4944;color:#fff;border-color:#4d4944}.btn.active{background:#e9dfcf}.progress{height:4px;background:rgba(100,90,80,.1);border-radius:99px;overflow:hidden;margin:14px auto 0;width:min(1100px,82vw)}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fdc6a,#f3b16a,#b989e8,#72c8dc,#f08eb4);transition:width .45s}
+.final{display:none;position:absolute;inset:0;text-align:center;align-items:center;justify-content:center;padding:8vh 5vw;overflow:hidden}.final.active{display:flex}.final-inner{position:relative;z-index:3}.final h2{font-size:clamp(46px,8vw,104px);margin:12px 0 10px;letter-spacing:.08em}.final p{color:#8b8379;line-height:2;font-size:16px}.final .big{font-size:clamp(19px,3vw,30px);color:#5d564f;margin-top:28px}.final .thanks{font-size:clamp(16px,2.2vw,24px);margin-top:14px;color:#766d64}
+.celebrate{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti{position:absolute;top:-14px;width:7px;height:15px;opacity:0;animation:fall 3s linear forwards}.firework{position:absolute;width:4px;height:4px;border-radius:50%;opacity:0;animation:fire 1.8s ease-out forwards;box-shadow:0 0 9px currentColor,0 0 18px currentColor}@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}10%{opacity:.95}100%{transform:translate3d(var(--dx),88vh,0) rotate(520deg);opacity:.85}}@keyframes fire{0%{transform:scale(.2);opacity:0}18%{opacity:1}100%{transform:scale(18);opacity:0}}
+@media(max-width:1000px){header{padding:20px 5vw}.map-card.active{grid-template-columns:1fr;gap:6px}.side{text-align:center}.side .hint{display:none}.map-wrap{min-height:55vh;height:58vh}.map-frame.landscape{width:90vw;height:auto;max-height:54vh}.map-frame.portrait{height:56vh;max-width:82vw}.map-frame.square{width:84vw;height:auto;max-height:54vh}.map-frame img.map-original{max-height:100%}.stage{min-height:80vh;padding:12px}.counter{display:none}}
+</style></head><body>
+<header><div><div class="eyebrow">大同區健康服務中心 ｜ 115年度社區密度調查</div><div class="title">這一年，我們走過的路</div><div class="subtitle">每一筆，不只是路線；是志工一步一步走進社區留下的足跡。</div></div><div class="counter" id="counter">01 / 25</div></header>
+<main><section class="stage" id="stage"></section><div class="controls"><button class="btn" id="prev">‹ 上一里</button><button class="btn primary" id="play">▶ 開始播放</button><button class="btn" id="next">下一里 ›</button><button class="btn" id="restart">↻ 重播本里</button><button class="btn" id="loop">⟳ 循環播放</button><button class="btn" id="full">全螢幕</button></div><div class="progress"><i id="progress"></i></div></main>
+<script>
+const MAPS=[["A00", "大有里"], ["A01", "民權里"], ["A02", "永樂里"], ["A03", "玉泉里"], ["A10", "光能里"], ["A11", "老師里"], ["A12", "至聖里"], ["A13", "延平里"], ["A20", "保安里"], ["A21", "南芳里"], ["A22", "建功里"], ["A23", "建明里"], ["A30", "建泰里"], ["A31", "星明里"], ["A32", "重慶里"], ["A33", "國順里"], ["B00", "國慶里"], ["B01", "揚雅里"], ["B02", "斯文里"], ["B03", "景星里"], ["B10", "朝陽里"], ["B11", "隆和里"], ["B12", "蓬萊里"], ["B13", "鄰江里"], ["B20", "雙連里"]];
+const COLORS={"orange": "#F29A62", "yellow": "#E7D94E", "green": "#74D65B", "cyan": "#65CBD8", "blue": "#536FD8", "purple": "#AD7BE6", "pink": "#EF78B2"};
+const COLOR_KEYS=Object.keys(COLORS);
+const stage=document.getElementById('stage'),counter=document.getElementById('counter'),progress=document.getElementById('progress');
+let idx=0,timer=null,step=0,loopMode=false,session=0,subTimers=[];
+
+function colorName(c){return {orange:'橘色',yellow:'黃色',green:'綠色',cyan:'青色',blue:'藍色',purple:'紫色',pink:'粉紅色'}[c]||c}
+function mapSrc(name){return `assets/maps/${encodeURIComponent(name)}.jpg`}
+
+function card([key,name],i){
+  const src=mapSrc(name);
+  return `<article class="map-card ${i===0?'active':''}" data-i="${i}">
+    <div class="side">
+      <div class="eyebrow">115年度社區密度調查</div>
+      <h2>${name}</h2>
+      <div class="sub">${String(i+1).padStart(2,'0')} / 25 ｜ 足跡正在亮起</div>
+      <div class="hint">原始手繪地圖保留。<br>路線一筆一筆亮起，<br>走過的足跡會留下。</div>
+    </div>
+    <div class="map-wrap">
+      <div class="map-frame" data-map="${key}" data-name="${name}">
+        <img class="map-original" src="${src}" alt="${name}地圖">
+        <img class="map-base" src="${src}" alt="${name}底圖">
+        <div class="route-canvas-box" id="layers-${i}"></div>
+        <div class="route-tag" id="tag-${i}"><span class="dot"></span><span id="tagText-${i}">足跡</span></div>
+      </div>
+    </div>
+    <div class="side right-hint">
+      <div class="hint"><b>每一筆，都有意義。</b><br>彩色手繪線，<br>是志工實際走過的路。</div>
+    </div>
+  </article>`;
+}
+
+stage.innerHTML=MAPS.map(card).join('')+`<section class="final" id="final"><div class="celebrate" id="celebrate"></div><div class="final-inner"><div class="eyebrow">115年度社區密度調查</div><h2>謝謝你們</h2><p>25個里，一次又一次的社區密度調查。<br>謝謝每一位志工，把防疫工作一步一步走進社區。</p><div class="big">這些線，都是你們留下來的。</div><div class="thanks">辛苦了。這一年，謝謝有你們。</div></div></section>`;
+
+const cards=[...document.querySelectorAll('.map-card')];
+
+function rgbToHsv(r,g,b){
+  r/=255;g/=255;b/=255;
+  const max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;
+  let h=0;
+  if(d!==0){
+    if(max===r)h=((g-b)/d)%6;
+    else if(max===g)h=(b-r)/d+2;
+    else h=(r-g)/d+4;
+    h=Math.round(h*60);
+    if(h<0)h+=360;
+  }
+  const s=max===0?0:d/max;
+  return [h,s,max];
+}
+
+// 依色相與彩度判斷像素歸屬哪一種手繪路線顏色（濾除灰階底圖、文字與陰影）
+function classifyColor(r,g,b){
+  const [h,s,v]=rgbToHsv(r,g,b);
+  if(s<0.24||v<0.22)return null;
+  if(h>=12&&h<42)return 'orange';
+  if(h>=42&&h<72)return 'yellow';
+  if(h>=72&&h<162)return 'green';
+  if(h>=162&&h<202)return 'cyan';
+  if(h>=202&&h<258)return 'blue';
+  if(h>=258&&h<305)return 'purple';
+  if((h>=305&&h<=360)||(h>=0&&h<12))return 'pink';
+  return null;
+}
+
+// 前端 Canvas 即時解析地圖中的彩色筆觸並拆成獨立圖層
+function extractColorLayers(cardEl){
+  if(cardEl.dataset.extracted==='1')return;
+  const img=cardEl.querySelector('.map-original');
+  const frame=cardEl.querySelector('.map-frame');
+  const box=cardEl.querySelector('.route-canvas-box');
+  if(!img||!img.naturalWidth||!img.naturalHeight)return;
+
+  cardEl.dataset.extracted='1';
+  const w=img.naturalWidth,h=img.naturalHeight;
+  const srcCanvas=document.createElement('canvas');
+  srcCanvas.width=w;srcCanvas.height=h;
+  const sctx=srcCanvas.getContext('2d',{willReadFrequently:true});
+  sctx.drawImage(img,0,0,w,h);
+
+  let imgData;
+  try{
+    imgData=sctx.getImageData(0,0,w,h);
+  }catch(err){
+    // 若使用 file:// 開啟被瀏覽器限制讀取像素，自動降級為原圖展示
+    console.warn('瀏覽器限制本機檔案像素讀取，已切換為完整原圖展示模式：',err);
+    return;
+  }
+
+  const data=imgData.data;
+  const totalPixels=w*h;
+  const layerBuffers={};
+  const counts={};
+
+  COLOR_KEYS.forEach(k=>{
+    layerBuffers[k]=new Uint8ClampedArray(data.length);
+    counts[k]=0;
+  });
+
+  for(let i=0;i<data.length;i+=4){
+    const r=data[i],g=data[i+1],b=data[i+2],a=data[i+3];
+    if(a<128)continue;
+    const c=classifyColor(r,g,b);
+    if(!c)continue;
+    const buf=layerBuffers[c];
+    // 保留原始手繪筆觸的質感與明暗細節
+    buf[i]=r;
+    buf[i+1]=g;
+    buf[i+2]=b;
+    buf[i+3]=255;
+    counts[c]++;
+  }
+
+  // 過濾極微小雜點（至少佔畫面 0.015% 以上才視為有效足跡筆畫）
+  const minPixels=Math.max(45,Math.floor(totalPixels*0.00015));
+  let validCount=0;
+
+  COLOR_KEYS.forEach(c=>{
+    if(counts[c]<minPixels)return;
+    const cnv=document.createElement('canvas');
+    cnv.width=w;cnv.height=h;
+    cnv.className='route-canvas';
+    cnv.dataset.color=c;
+    const ctx=cnv.getContext('2d');
+    ctx.putImageData(new ImageData(layerBuffers[c],w,h),0,0);
+    box.appendChild(cnv);
+    validCount++;
+  });
+
+  if(validCount>0){
+    frame.classList.add('extracted');
+  }
+}
+
+function orient(c){
+  const frame=c.querySelector('.map-frame'),img=c.querySelector('.map-original');
+  if(!img.naturalWidth||!img.naturalHeight)return;
+  const r=img.naturalWidth/img.naturalHeight;
+  frame.classList.remove('portrait','landscape','square');
+  frame.classList.add(r>1.18?'landscape':r<.84?'portrait':'square');
+}
+
+cards.forEach(c=>{
+  const img=c.querySelector('.map-original');
+  img.addEventListener('error',()=>console.warn('地圖載入失敗：',decodeURIComponent(img.getAttribute('src'))),{once:true});
+  const onReady=()=>{orient(c);extractColorLayers(c)};
+  if(img.complete&&img.naturalWidth)onReady();
+  else img.addEventListener('load',onReady,{once:true});
+});
+
+function clearTimer(){
+  session++;
+  if(timer){clearTimeout(timer);timer=null}
+  if(subTimers.length){
+    subTimers.forEach(id=>clearTimeout(id));
+    subTimers=[];
+  }
+}
+
+function resetLayers(){
+  clearTimer();
+  step=0;
+  cards.forEach((c,j)=>{
+    c.querySelectorAll('.route-canvas').forEach(x=>x.classList.remove('on','persistent'));
+    const tag=document.getElementById('tag-'+j);
+    if(tag)tag.classList.remove('on');
+  });
+}
+
+function show(i){
+  resetLayers();
+  idx=(i+MAPS.length)%MAPS.length;
+  document.getElementById('final').classList.remove('active');
+  cards.forEach((c,j)=>c.classList.toggle('active',j===idx));
+  counter.textContent=String(idx+1).padStart(2,'0')+' / 25';
+  progress.style.width=((idx)/24*100)+'%';
+  orient(cards[idx]);
+  extractColorLayers(cards[idx]);
+}
+
+function startPlay(){
+  resetLayers();
+  const currentSession=session;
+  const mapName=MAPS[idx][1];
+  document.getElementById('final').classList.remove('active');
+  cards.forEach((c,j)=>c.classList.toggle('active',j===idx));
+  counter.textContent=String(idx+1).padStart(2,'0')+' / 25';
+  orient(cards[idx]);
+  extractColorLayers(cards[idx]);
+
+  const ls=[...cards[idx].querySelectorAll('.route-canvas')];
+  if(!ls.length){
+    const tag=document.getElementById('tag-'+idx);
+    if(tag){
+      tag.querySelector('.dot').style.color='#f29a62';
+      document.getElementById('tagText-'+idx).textContent=mapName+' · 115年度調查足跡';
+      tag.classList.add('on');
+    }
+    progress.style.width=((idx+1)/25*100)+'%';
+    timer=setTimeout(()=>{
+      if(currentSession!==session)return;
+      if(idx<MAPS.length-1){
+        show(idx+1);
+        startPlay();
+      }else{
+        showFinal();
+      }
+    },3200);
+    return;
+  }
+
+  function tick(){
+    if(currentSession!==session)return;
+    if(step>=ls.length){finishMap(currentSession);return}
+    const el=ls[step],c=el.dataset.color,tag=document.getElementById('tag-'+idx);
+    el.classList.remove('persistent');
+    el.classList.add('on');
+    if(tag){
+      tag.querySelector('.dot').style.color=COLORS[c]||'#e7a85d';
+      document.getElementById('tagText-'+idx).textContent='第 '+(step+1)+' 筆足跡 · '+colorName(c);
+      tag.classList.add('on');
+    }
+    const persistId=setTimeout(()=>{
+      if(currentSession!==session)return;
+      el.classList.remove('on');
+      el.classList.add('persistent');
+    },1200);
+    subTimers.push(persistId);
+
+    step++;
+    progress.style.width=((idx+(step/Math.max(ls.length,1)))/25*100)+'%';
+    timer=setTimeout(tick,1350);
+  }
+  tick();
+}
+
+function finishMap(currentSession){
+  timer=setTimeout(()=>{
+    if(currentSession!==session)return;
+    if(idx<MAPS.length-1){
+      show(idx+1);
+      const nextSession=session;
+      const nextId=setTimeout(()=>{
+        if(nextSession===session)startPlay();
+      },500);
+      subTimers.push(nextId);
+    }else{
+      showFinal();
+    }
+  },700);
+}
+
+function showFinal(){
+  const currentSession=session;
+  if(timer){clearTimeout(timer);timer=null}
+  cards.forEach(c=>c.classList.remove('active'));
+  document.getElementById('final').classList.add('active');
+  counter.textContent='25 / 25';
+  progress.style.width='100%';
+  celebrate();
+  if(loopMode){
+    timer=setTimeout(()=>{
+      if(currentSession!==session)return;
+      show(0);
+      const loopSession=session;
+      const loopId=setTimeout(()=>{
+        if(loopSession===session)startPlay();
+      },900);
+      subTimers.push(loopId);
+    },9000);
+  }
+}
+
+function celebrate(){
+  const box=document.getElementById('celebrate');
+  box.innerHTML='';
+  for(let i=0;i<56;i++){
+    const e=document.createElement('i');
+    e.className='confetti';
+    e.style.left=Math.random()*100+'%';
+    e.style.setProperty('--dx',(Math.random()*220-110)+'px');
+    e.style.animationDelay=(Math.random()*1.5)+'s';
+    e.style.background=['#f29a62','#e7d94e','#74d65b','#65cbd8','#ad7be6','#ef78b2'][i%6];
+    box.appendChild(e);
+  }
+  for(let i=0;i<8;i++){
+    const e=document.createElement('i');
+    e.className='firework';
+    e.style.left=(12+i*11+Math.random()*5)+'%';
+    e.style.top=(15+Math.random()*38)+'%';
+    e.style.color=['#f29a62','#e7d94e','#74d65b','#65cbd8','#ad7be6','#ef78b2'][i%6];
+    e.style.animationDelay=(.4+i*.16)+'s';
+    box.appendChild(e);
+  }
+}
+
+document.getElementById('play').onclick=startPlay;
+document.getElementById('restart').onclick=startPlay;
+document.getElementById('prev').onclick=()=>show(idx-1);
+document.getElementById('next').onclick=()=>show(idx+1);
+document.getElementById('loop').onclick=function(){
+  loopMode=!loopMode;
+  this.classList.toggle('active',loopMode);
+  this.textContent=loopMode?'⟳ 循環播放：開':'⟳ 循環播放';
+};
+document.getElementById('full').onclick=()=>document.documentElement.requestFullscreen?.();
+show(0);
+</script></body></html>
