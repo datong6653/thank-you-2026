@@ -8,17 +8,37 @@ body{background:radial-gradient(circle at 50% -10%,#fffdf9 0,#f5efe5 52%,#e8dfd2
 header{padding:28px 4vw 12px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px}.eyebrow{font-size:12px;letter-spacing:.18em;color:#9a9186}.title{font-size:clamp(28px,4.2vw,54px);font-weight:700;letter-spacing:.06em;margin-top:6px}.subtitle{margin-top:7px;color:#877f76;font-size:14px;line-height:1.8}.counter{font-size:14px;color:#756d63;white-space:nowrap;font-variant-numeric:tabular-nums}
 main{width:min(1800px,96vw);margin:auto;padding:5px 0 46px}.stage{position:relative;min-height:78vh;border:1px solid var(--line);border-radius:32px;background:rgba(255,253,249,.72);box-shadow:var(--shadow);overflow:hidden;padding:clamp(14px,1.7vw,28px)}
 .map-card{display:none;min-height:76vh;grid-template-columns:minmax(150px,.18fr) minmax(0,3.4fr) minmax(120px,.16fr);gap:16px;align-items:center}.map-card.active{display:grid}
-.side{min-width:0;z-index:4}.side h2{font-size:clamp(25px,3.1vw,48px);margin:0 0 6px;letter-spacing:.04em}.side .sub{font-size:13px;color:#8b8379;line-height:1.9}.side .hint{margin-top:18px;font-size:11px;color:#a19a91;line-height:1.9}.right-hint{padding-right:8px}
+.side{min-width:0;z-index:4}.side h2{font-size:clamp(25px,3.1vw,48px);margin:0 0 6px;letter-spacing:.04em;transition:transform .6s ease,color .6s ease}.side .sub{font-size:13px;color:#8b8379;line-height:1.9}.side .hint{margin-top:18px;font-size:11px;color:#a19a91;line-height:1.9}.right-hint{padding-right:8px}
+.map-card.active .side h2{animation:titleSpotlight .85s ease-out}
+@keyframes titleSpotlight{0%{opacity:0;transform:translateY(10px) scale(1.06)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
 .map-wrap{min-width:0;min-height:72vh;height:74vh;display:flex;justify-content:center;align-items:center;overflow:visible}.map-frame{position:relative;display:inline-flex;justify-content:center;align-items:center;background:#fff;border-radius:14px;padding:6px;box-shadow:0 18px 52px rgba(60,48,34,.15);line-height:0;max-width:100%;max-height:74vh;overflow:hidden}.map-frame.landscape{width:min(68vw,1120px);height:min(72vh,760px);max-height:72vh}.map-frame.portrait{height:min(72vh,800px);max-width:62vw}.map-frame.square{width:min(64vw,950px);height:min(72vh,760px);max-height:72vh}
 .map-frame img.map-original{display:block;position:relative;z-index:0;width:100%;height:100%;object-fit:contain;opacity:0}
-.map-base{position:absolute!important;inset:6px;width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;object-fit:contain;z-index:1;transition:filter .6s ease}
-.map-frame.extracted .map-base{filter:saturate(.22) brightness(1.04) contrast(.95)}
-.route-canvas-box{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);z-index:2;pointer-events:none}
-.route-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .35s ease}
-.route-canvas.on{opacity:1;animation:routeGlow 1.25s ease-in-out 1}
-.route-canvas.persistent{opacity:1;filter:brightness(1.08) saturate(1.16) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(0 0 10px rgba(255,195,105,.35))}
-@keyframes routeGlow{0%{opacity:0;filter:brightness(1) saturate(1)}30%{opacity:1;filter:brightness(1.9) saturate(1.45) drop-shadow(0 0 8px rgba(255,255,255,.95)) drop-shadow(0 0 22px rgba(255,210,120,.8))}65%{filter:brightness(1.45) saturate(1.28) drop-shadow(0 0 11px rgba(255,255,255,.88)) drop-shadow(0 0 24px rgba(255,210,120,.55))}100%{opacity:1;filter:brightness(1.08) saturate(1.16) drop-shadow(0 0 4px rgba(255,255,255,.75)) drop-shadow(0 0 10px rgba(255,195,105,.35))}}
-.route-tag{position:absolute;z-index:8;left:50%;top:8%;transform:translate(-50%,-50%) scale(.95);opacity:0;white-space:nowrap;padding:7px 12px;border-radius:999px;background:rgba(255,253,249,.96);border:1px solid rgba(110,95,76,.15);box-shadow:0 10px 28px rgba(70,50,30,.13);font-size:12px;color:#655e57;transition:.35s}.route-tag.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.route-tag .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;box-shadow:0 0 0 4px rgba(255,255,255,.7),0 0 14px currentColor}
+.map-base{position:absolute!important;inset:6px;width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;object-fit:contain;z-index:1;transition:filter .8s ease}
+
+/* 60%~80% 霧黑遮色片：一進場即覆蓋底圖，只留下里名與即將點亮的路線 */
+.fog-mask{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);z-index:2;background:rgba(18,16,14,.74);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px);pointer-events:none;opacity:1;transition:opacity 1.1s ease,backdrop-filter 1.1s ease;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.fog-mask .stage-title{color:rgba(255,250,242,.92);font-size:clamp(30px,4.5vw,64px);font-weight:700;letter-spacing:.14em;text-shadow:0 4px 24px rgba(0,0,0,.65);transition:opacity .7s ease,transform .7s ease}
+.map-frame.lighting .fog-mask .stage-title{opacity:.14;transform:scale(.94)}
+.map-frame.revealed .fog-mask{opacity:0;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}
+.map-frame.revealed .fog-mask .stage-title{opacity:0}
+
+/* 路線圖層位於霧黑遮色片之上 (z-index: 3)，以點燈方式由大變小再持續發亮 */
+.route-canvas-box{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);z-index:3;pointer-events:none}
+.route-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transform-origin:center center}
+.route-canvas.on{opacity:1;animation:lampIgnite 1.35s cubic-bezier(.22,1,.36,1) forwards}
+.route-canvas.persistent{opacity:1;transform:scale(1);filter:brightness(1.22) saturate(1.32) drop-shadow(0 0 6px rgba(255,255,255,.85)) drop-shadow(0 0 14px rgba(255,205,120,.55))}
+.map-frame.revealed .route-canvas.persistent{filter:brightness(1.08) saturate(1.18) drop-shadow(0 0 4px rgba(255,255,255,.7)) drop-shadow(0 0 10px rgba(255,195,105,.35));transition:filter .9s ease}
+
+/* 點燈動畫：暗處點亮 -> 向外放大綻放 -> 回縮聚焦定錨 */
+@keyframes lampIgnite{
+  0%{opacity:0;transform:scale(.94);filter:brightness(.9) saturate(1)}
+  28%{opacity:1;transform:scale(1.035);filter:brightness(2.25) saturate(1.55) drop-shadow(0 0 12px rgba(255,255,255,.98)) drop-shadow(0 0 28px rgba(255,215,130,.9))}
+  62%{opacity:1;transform:scale(.988);filter:brightness(1.55) saturate(1.38) drop-shadow(0 0 9px rgba(255,255,255,.9)) drop-shadow(0 0 20px rgba(255,210,120,.72))}
+  100%{opacity:1;transform:scale(1);filter:brightness(1.22) saturate(1.32) drop-shadow(0 0 6px rgba(255,255,255,.85)) drop-shadow(0 0 14px rgba(255,205,120,.55))}
+}
+
+.route-tag{position:absolute;z-index:8;left:50%;top:8%;transform:translate(-50%,-50%) scale(.95);opacity:0;white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgba(28,25,22,.88);border:1px solid rgba(255,245,230,.24);box-shadow:0 10px 28px rgba(0,0,0,.28);font-size:12px;color:#fff9f0;transition:.35s}.route-tag.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.route-tag .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;background:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 14px currentColor}
 .controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:15px;flex-wrap:wrap}.btn{border:1px solid rgba(100,85,70,.16);background:#fffdf8;color:#625a52;border-radius:999px;padding:10px 16px;font-size:13px;cursor:pointer;box-shadow:0 8px 25px rgba(80,60,40,.08)}.btn.primary{background:#4d4944;color:#fff;border-color:#4d4944}.btn.active{background:#e9dfcf}.progress{height:4px;background:rgba(100,90,80,.1);border-radius:99px;overflow:hidden;margin:14px auto 0;width:min(1100px,82vw)}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fdc6a,#f3b16a,#b989e8,#72c8dc,#f08eb4);transition:width .45s}
 .final{display:none;position:absolute;inset:0;text-align:center;align-items:center;justify-content:center;padding:8vh 5vw;overflow:hidden}.final.active{display:flex}.final-inner{position:relative;z-index:3}.final h2{font-size:clamp(46px,8vw,104px);margin:12px 0 10px;letter-spacing:.08em}.final p{color:#8b8379;line-height:2;font-size:16px}.final .big{font-size:clamp(19px,3vw,30px);color:#5d564f;margin-top:28px}.final .thanks{font-size:clamp(16px,2.2vw,24px);margin-top:14px;color:#766d64}
 .celebrate{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti{position:absolute;top:-14px;width:7px;height:15px;opacity:0;animation:fall 3s linear forwards}.firework{position:absolute;width:4px;height:4px;border-radius:50%;opacity:0;animation:fire 1.8s ease-out forwards;box-shadow:0 0 9px currentColor,0 0 18px currentColor}@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}10%{opacity:.95}100%{transform:translate3d(var(--dx),88vh,0) rotate(520deg);opacity:.85}}@keyframes fire{0%{transform:scale(.2);opacity:0}18%{opacity:1}100%{transform:scale(18);opacity:0}}
@@ -43,12 +63,13 @@ function card([key,name],i){
       <div class="eyebrow">115年度社區密度調查</div>
       <h2>${name}</h2>
       <div class="sub">${String(i+1).padStart(2,'0')} / 25 ｜ 足跡正在亮起</div>
-      <div class="hint">原始手繪地圖保留。<br>路線一筆一筆亮起，<br>走過的足跡會留下。</div>
+      <div class="hint">原始手繪地圖保留。<br>路線一筆一筆點亮，<br>走過的足跡會留下。</div>
     </div>
     <div class="map-wrap">
-      <div class="map-frame" data-map="${key}" data-name="${name}">
+      <div class="map-frame" id="frame-${i}" data-map="${key}" data-name="${name}">
         <img class="map-original" src="${src}" alt="${name}地圖">
         <img class="map-base" src="${src}" alt="${name}底圖">
+        <div class="fog-mask"><span class="stage-title">${name}</span></div>
         <div class="route-canvas-box" id="layers-${i}"></div>
         <div class="route-tag" id="tag-${i}"><span class="dot"></span><span id="tagText-${i}">足跡</span></div>
       </div>
@@ -78,7 +99,6 @@ function rgbToHsv(r,g,b){
   return [h,s,max];
 }
 
-// 依色相與彩度判斷像素歸屬哪一種手繪路線顏色（濾除灰階底圖、文字與陰影）
 function classifyColor(r,g,b){
   const [h,s,v]=rgbToHsv(r,g,b);
   if(s<0.24||v<0.22)return null;
@@ -92,11 +112,9 @@ function classifyColor(r,g,b){
   return null;
 }
 
-// 前端 Canvas 即時解析地圖中的彩色筆觸並拆成獨立圖層
 function extractColorLayers(cardEl){
   if(cardEl.dataset.extracted==='1')return;
   const img=cardEl.querySelector('.map-original');
-  const frame=cardEl.querySelector('.map-frame');
   const box=cardEl.querySelector('.route-canvas-box');
   if(!img||!img.naturalWidth||!img.naturalHeight)return;
 
@@ -111,8 +129,7 @@ function extractColorLayers(cardEl){
   try{
     imgData=sctx.getImageData(0,0,w,h);
   }catch(err){
-    // 若使用 file:// 開啟被瀏覽器限制讀取像素，自動降級為原圖展示
-    console.warn('瀏覽器限制本機檔案像素讀取，已切換為完整原圖展示模式：',err);
+    console.warn('瀏覽器限制本機檔案像素讀取：',err);
     return;
   }
 
@@ -132,7 +149,6 @@ function extractColorLayers(cardEl){
     const c=classifyColor(r,g,b);
     if(!c)continue;
     const buf=layerBuffers[c];
-    // 保留原始手繪筆觸的質感與明暗細節
     buf[i]=r;
     buf[i+1]=g;
     buf[i+2]=b;
@@ -140,9 +156,7 @@ function extractColorLayers(cardEl){
     counts[c]++;
   }
 
-  // 過濾極微小雜點（至少佔畫面 0.015% 以上才視為有效足跡筆畫）
   const minPixels=Math.max(45,Math.floor(totalPixels*0.00015));
-  let validCount=0;
 
   COLOR_KEYS.forEach(c=>{
     if(counts[c]<minPixels)return;
@@ -153,12 +167,7 @@ function extractColorLayers(cardEl){
     const ctx=cnv.getContext('2d');
     ctx.putImageData(new ImageData(layerBuffers[c],w,h),0,0);
     box.appendChild(cnv);
-    validCount++;
   });
-
-  if(validCount>0){
-    frame.classList.add('extracted');
-  }
 }
 
 function orient(c){
@@ -190,6 +199,8 @@ function resetLayers(){
   clearTimer();
   step=0;
   cards.forEach((c,j)=>{
+    const frame=c.querySelector('.map-frame');
+    if(frame)frame.classList.remove('lighting','revealed');
     c.querySelectorAll('.route-canvas').forEach(x=>x.classList.remove('on','persistent'));
     const tag=document.getElementById('tag-'+j);
     if(tag)tag.classList.remove('on');
@@ -211,6 +222,7 @@ function startPlay(){
   resetLayers();
   const currentSession=session;
   const mapName=MAPS[idx][1];
+  const frame=document.getElementById('frame-'+idx);
   document.getElementById('final').classList.remove('active');
   cards.forEach((c,j)=>c.classList.toggle('active',j===idx));
   counter.textContent=String(idx+1).padStart(2,'0')+' / 25';
@@ -225,6 +237,7 @@ function startPlay(){
       document.getElementById('tagText-'+idx).textContent=mapName+' · 115年度調查足跡';
       tag.classList.add('on');
     }
+    if(frame)frame.classList.add('revealed');
     progress.style.width=((idx+1)/25*100)+'%';
     timer=setTimeout(()=>{
       if(currentSession!==session)return;
@@ -234,36 +247,55 @@ function startPlay(){
       }else{
         showFinal();
       }
-    },3200);
+    },3000);
     return;
   }
 
+  // 一進場先展示霧黑遮色片與里段名稱 0.9 秒，接著開始逐筆點燈
   function tick(){
     if(currentSession!==session)return;
-    if(step>=ls.length){finishMap(currentSession);return}
+    if(step>=ls.length){
+      finishMap(currentSession);
+      return;
+    }
+    if(frame)frame.classList.add('lighting');
+
     const el=ls[step],c=el.dataset.color,tag=document.getElementById('tag-'+idx);
-    el.classList.remove('persistent');
+    el.classList.remove('persistent','on');
+    void el.offsetWidth;
     el.classList.add('on');
+
     if(tag){
       tag.querySelector('.dot').style.color=COLORS[c]||'#e7a85d';
-      document.getElementById('tagText-'+idx).textContent='第 '+(step+1)+' 筆足跡 · '+colorName(c);
+      document.getElementById('tagText-'+idx).textContent='點亮第 '+(step+1)+' 筆足跡 · '+colorName(c);
       tag.classList.add('on');
     }
+
     const persistId=setTimeout(()=>{
       if(currentSession!==session)return;
       el.classList.remove('on');
       el.classList.add('persistent');
-    },1200);
+    },1300);
     subTimers.push(persistId);
 
     step++;
     progress.style.width=((idx+(step/Math.max(ls.length,1)))/25*100)+'%';
-    timer=setTimeout(tick,1350);
+    timer=setTimeout(tick,1450);
   }
-  tick();
+
+  timer=setTimeout(tick,900);
 }
 
 function finishMap(currentSession){
+  const frame=document.getElementById('frame-'+idx);
+  const tag=document.getElementById('tag-'+idx);
+  // 全部點燈完畢後，淡出霧黑遮色片，揭示完整手繪地圖與發光路線
+  if(frame)frame.classList.add('revealed');
+  if(tag){
+    tag.querySelector('.dot').style.color='#f3b16a';
+    document.getElementById('tagText-'+idx).textContent=MAPS[idx][1]+' · 全部足跡已點亮';
+  }
+
   timer=setTimeout(()=>{
     if(currentSession!==session)return;
     if(idx<MAPS.length-1){
@@ -271,12 +303,12 @@ function finishMap(currentSession){
       const nextSession=session;
       const nextId=setTimeout(()=>{
         if(nextSession===session)startPlay();
-      },500);
+      },450);
       subTimers.push(nextId);
     }else{
       showFinal();
     }
-  },700);
+  },1800);
 }
 
 function showFinal(){
