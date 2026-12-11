@@ -5,30 +5,63 @@
 :root{--ink:#3f3a34;--muted:#8e867b;--paper:#f4efe6;--card:#fffdf9;--line:rgba(95,78,58,.12);--shadow:0 24px 90px rgba(72,58,40,.15)}
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink)}
 body{background:radial-gradient(circle at 50% -10%,#fffdf9 0,#f5efe5 52%,#e8dfd2 100%);overflow-x:hidden}
-header{padding:28px 4vw 12px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px}.eyebrow{font-size:12px;letter-spacing:.18em;color:#9a9186}.title{font-size:clamp(28px,4.2vw,54px);font-weight:700;letter-spacing:.06em;margin-top:6px}.subtitle{margin-top:7px;color:#877f76;font-size:14px;line-height:1.8}.counter{font-size:14px;color:#756d63;white-space:nowrap;font-variant-numeric:tabular-nums}
-main{width:min(1800px,96vw);margin:auto;padding:5px 0 46px}.stage{position:relative;min-height:78vh;border:1px solid var(--line);border-radius:32px;background:rgba(255,253,249,.78);box-shadow:var(--shadow);overflow:hidden;padding:clamp(14px,1.7vw,28px)}
-.map-card{display:none;min-height:74vh;grid-template-columns:minmax(150px,.2fr) minmax(0,3.4fr) minmax(120px,.18fr);gap:16px;align-items:center}.map-card.active{display:grid}
-.side{min-width:0;z-index:4}.side h2{font-size:clamp(25px,3.1vw,48px);margin:0 0 6px;letter-spacing:.04em;transition:transform .6s ease,color .6s ease}.side .sub{font-size:13px;color:#8b8379;line-height:1.9}.side .hint{margin-top:18px;font-size:11px;color:#a19a91;line-height:1.9}.right-hint{padding-right:8px}
-.map-card.active .side h2{animation:titleSpotlight .7s ease-out}
-@keyframes titleSpotlight{0%{opacity:0;transform:translateY(8px) scale(1.05)}100%{opacity:1;transform:translateY(0) scale(1)}}
+header{padding:24px 4vw 10px;display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:#9a9186}
+.title{font-size:clamp(26px,3.8vw,48px);font-weight:700;letter-spacing:.06em;margin-top:4px}
+.subtitle{margin-top:6px;color:#877f76;font-size:14px;line-height:1.7}
+.counter{font-size:14px;color:#756d63;white-space:nowrap;font-variant-numeric:tabular-nums}
+main{width:min(1800px,96vw);margin:auto;padding:6px 0 42px}
+.stage{position:relative;min-height:76vh;border:1px solid var(--line);border-radius:32px;background:rgba(255,253,249,.82);box-shadow:var(--shadow);overflow:hidden;padding:clamp(14px,1.7vw,26px)}
 
-.map-wrap{min-width:0;width:100%;min-height:72vh;height:74vh;display:flex;justify-content:center;align-items:center;overflow:visible}
-.map-frame{position:relative;display:flex;justify-content:center;align-items:center;background:#1c1917;border-radius:14px;padding:6px;box-shadow:0 18px 52px rgba(60,48,34,.18);line-height:0;width:min(66vw,1080px);height:min(72vh,760px);min-width:320px;min-height:360px;max-width:100%;max-height:74vh;overflow:hidden}
-.map-frame.landscape{width:min(68vw,1120px);height:min(72vh,760px);max-height:72vh}
-.map-frame.portrait{width:min(46vw,620px);height:min(72vh,800px);max-width:62vw}
-.map-frame.square{width:min(58vw,860px);height:min(72vh,760px);max-height:72vh}
+/* 全區地圖視圖 */
+.overview-view{display:none;min-height:72vh;grid-template-columns:minmax(220px,.34fr) minmax(0,1fr);gap:22px;align-items:center}
+.overview-view.active{display:grid}
+.overview-side h2{font-size:clamp(26px,3vw,44px);margin:6px 0 10px;letter-spacing:.04em}
+.overview-side .desc{font-size:14px;color:#7d746a;line-height:1.85}
+.overview-side .active-badge{margin-top:18px;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fffdf8;border:1px solid rgba(100,85,70,.18);font-size:13px;color:#4f4840;box-shadow:0 6px 20px rgba(70,55,35,.08)}
+.overview-side .active-badge i{width:10px;height:10px;border-radius:50%;background:#f29a62;box-shadow:0 0 12px #f29a62}
+
+.district-board{position:relative;width:100%;height:min(68vh,680px);min-height:420px;border-radius:24px;background:linear-gradient(145deg,#faf5ec 0%,#efe6d6 100%);border:1px solid rgba(95,78,58,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 16px 44px rgba(65,50,32,.1);padding:18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.district-map-bg{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.district-grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;height:100%;align-content:stretch}
+.boro-node{position:relative;border:1px solid rgba(95,78,58,.16);background:rgba(255,253,249,.86);border-radius:16px;padding:8px 10px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;transition:transform .28s ease,box-shadow .28s ease,background .28s ease,border-color .28s ease}
+.boro-node:hover{transform:translateY(-2px);border-color:rgba(95,78,58,.35)}
+.boro-node .code{font-size:10px;letter-spacing:.08em;color:#9b9287}
+.boro-node .bname{font-size:clamp(14px,1.45vw,20px);font-weight:700;color:#4a433c;margin-top:2px}
+.boro-node.lit{background:#fff8e8;border-color:#e6a154;box-shadow:0 6px 20px rgba(230,161,84,.24)}
+.boro-node.lit .bname{color:#5a3e1b}
+.boro-node.current{z-index:4;background:#fff4d6;border-color:#f29a62;animation:boroSpotlight .95s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes boroSpotlight{
+  0%{transform:scale(.95);box-shadow:0 0 0 rgba(242,154,98,0)}
+  35%{transform:scale(1.1);box-shadow:0 0 28px rgba(242,154,98,.85),0 0 12px rgba(255,255,255,.95)}
+  70%{transform:scale(.98);box-shadow:0 0 18px rgba(242,154,98,.55)}
+  100%{transform:scale(1.03);box-shadow:0 10px 26px rgba(242,154,98,.42)}
+}
+
+/* 單一里別手工版地圖視圖 */
+.map-card{display:none;min-height:72vh;grid-template-columns:minmax(150px,.2fr) minmax(0,3.4fr) minmax(120px,.18fr);gap:16px;align-items:center}
+.map-card.active{display:grid}
+.side{min-width:0;z-index:4}
+.side h2{font-size:clamp(25px,3.1vw,48px);margin:0 0 6px;letter-spacing:.04em}
+.side .sub{font-size:13px;color:#8b8379;line-height:1.9}
+.side .hint{margin-top:18px;font-size:11px;color:#a19a91;line-height:1.9}
+.right-hint{padding-right:8px}
+
+.map-wrap{min-width:0;width:100%;min-height:70vh;height:72vh;display:flex;justify-content:center;align-items:center;overflow:visible}
+.map-frame{position:relative;display:flex;justify-content:center;align-items:center;background:#1c1917;border-radius:14px;padding:6px;box-shadow:0 18px 52px rgba(60,48,34,.18);line-height:0;width:min(66vw,1080px);height:min(70vh,740px);min-width:320px;min-height:340px;max-width:100%;max-height:72vh;overflow:hidden}
+.map-frame.landscape{width:min(68vw,1120px);height:min(70vh,740px);max-height:72vh}
+.map-frame.portrait{width:min(46vw,620px);height:min(70vh,780px);max-width:62vw}
+.map-frame.square{width:min(58vw,860px);height:min(70vh,740px);max-height:72vh}
 
 .map-frame img.map-original{display:block;position:relative;z-index:0;width:100%;height:100%;object-fit:contain;opacity:0}
 .map-base{position:absolute!important;inset:6px;width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;object-fit:contain;z-index:1;transition:filter .7s ease}
 
-/* 60%~80% 霧黑遮色片：一進場即覆蓋底圖，只留下里名與即將點亮的路線 */
 .fog-mask{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);z-index:2;background:rgba(15,13,12,.72);backdrop-filter:blur(1.2px);-webkit-backdrop-filter:blur(1.2px);pointer-events:none;opacity:1;transition:opacity .95s ease,backdrop-filter .95s ease;border-radius:8px;display:flex;align-items:center;justify-content:center}
 .fog-mask .stage-title{color:rgba(255,250,242,.95);font-size:clamp(30px,4.5vw,64px);font-weight:700;letter-spacing:.14em;text-shadow:0 4px 24px rgba(0,0,0,.75);transition:opacity .55s ease,transform .55s ease}
 .map-frame.lighting .fog-mask .stage-title{opacity:.14;transform:scale(.94)}
 .map-frame.revealed .fog-mask{opacity:0;backdrop-filter:blur(0);-webkit-backdrop-filter:blur(0)}
 .map-frame.revealed .fog-mask .stage-title{opacity:0}
 
-/* 路線圖層位於霧黑遮色片之上 (z-index: 3)，以點燈方式由大變小再持續發亮 */
 .route-canvas-box{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);z-index:3;pointer-events:none}
 .route-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transform-origin:center center}
 .route-canvas.on{opacity:1;animation:lampIgnite 1s cubic-bezier(.22,1,.36,1) forwards}
@@ -47,13 +80,52 @@ main{width:min(1800px,96vw);margin:auto;padding:5px 0 46px}.stage{position:relat
 }
 
 .route-tag{position:absolute;z-index:8;left:50%;top:8%;transform:translate(-50%,-50%) scale(.95);opacity:0;white-space:nowrap;padding:7px 14px;border-radius:999px;background:rgba(28,25,22,.88);border:1px solid rgba(255,245,230,.24);box-shadow:0 10px 28px rgba(0,0,0,.28);font-size:12px;color:#fff9f0;transition:.3s}.route-tag.on{opacity:1;transform:translate(-50%,-50%) scale(1)}.route-tag .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:middle;background:currentColor;box-shadow:0 0 0 4px rgba(255,255,255,.22),0 0 14px currentColor}
-.controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:15px;flex-wrap:wrap}.btn{border:1px solid rgba(100,85,70,.16);background:#fffdf8;color:#625a52;border-radius:999px;padding:10px 16px;font-size:13px;cursor:pointer;box-shadow:0 8px 25px rgba(80,60,40,.08)}.btn.primary{background:#4d4944;color:#fff;border-color:#4d4944}.btn.active{background:#e9dfcf}.progress{height:4px;background:rgba(100,90,80,.1);border-radius:99px;overflow:hidden;margin:14px auto 0;width:min(1100px,82vw)}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fdc6a,#f3b16a,#b989e8,#72c8dc,#f08eb4);transition:width .45s}
+
+.controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{border:1px solid rgba(100,85,70,.16);background:#fffdf8;color:#625a52;border-radius:999px;padding:10px 16px;font-size:13px;cursor:pointer;box-shadow:0 8px 25px rgba(80,60,40,.08)}
+.btn.primary{background:#4d4944;color:#fff;border-color:#4d4944}
+.btn.active{background:#e9dfcf}
+.progress{height:4px;background:rgba(100,90,80,.1);border-radius:99px;overflow:hidden;margin:14px auto 0;width:min(1100px,82vw)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9fdc6a,#f3b16a,#b989e8,#72c8dc,#f08eb4);transition:width .45s}
+
 .final{display:none;position:absolute;inset:0;text-align:center;align-items:center;justify-content:center;padding:8vh 5vw;overflow:hidden}.final.active{display:flex}.final-inner{position:relative;z-index:3}.final h2{font-size:clamp(46px,8vw,104px);margin:12px 0 10px;letter-spacing:.08em}.final p{color:#8b8379;line-height:2;font-size:16px}.final .big{font-size:clamp(19px,3vw,30px);color:#5d564f;margin-top:28px}.final .thanks{font-size:clamp(16px,2.2vw,24px);margin-top:14px;color:#766d64}
 .celebrate{position:absolute;inset:0;pointer-events:none;overflow:hidden}.confetti{position:absolute;top:-14px;width:7px;height:15px;opacity:0;animation:fall 3s linear forwards}.firework{position:absolute;width:4px;height:4px;border-radius:50%;opacity:0;animation:fire 1.8s ease-out forwards;box-shadow:0 0 9px currentColor,0 0 18px currentColor}@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}10%{opacity:.95}100%{transform:translate3d(var(--dx),88vh,0) rotate(520deg);opacity:.85}}@keyframes fire{0%{transform:scale(.2);opacity:0}18%{opacity:1}100%{transform:scale(18);opacity:0}}
-@media(max-width:1000px){header{padding:20px 5vw}.map-card.active{grid-template-columns:1fr;gap:6px}.side{text-align:center}.side .hint{display:none}.map-wrap{min-height:55vh;height:58vh}.map-frame,.map-frame.landscape,.map-frame.square{width:90vw;height:min(54vh,420px);min-width:260px;min-height:240px;max-height:54vh}.map-frame.portrait{width:min(76vw,420px);height:min(56vh,480px);max-width:82vw}.map-frame img.map-original{max-height:100%}.stage{min-height:80vh;padding:12px}.counter{display:none}}
+
+@media(max-width:1000px){
+  header{padding:20px 5vw}
+  .overview-view.active{grid-template-columns:1fr;gap:12px}
+  .district-board{height:auto;min-height:360px}
+  .district-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .map-card.active{grid-template-columns:1fr;gap:6px}
+  .side{text-align:center}.side .hint{display:none}
+  .map-wrap{min-height:55vh;height:58vh}
+  .map-frame,.map-frame.landscape,.map-frame.square{width:90vw;height:min(54vh,420px);min-width:260px;min-height:240px;max-height:54vh}
+  .map-frame.portrait{width:min(76vw,420px);height:min(56vh,480px);max-width:82vw}
+  .stage{min-height:80vh;padding:12px}.counter{display:none}
+}
 </style></head><body>
-<header><div><div class="eyebrow">大同區健康服務中心 ｜ 115年度社區密度調查</div><div class="title">這一年，我們走過的路</div><div class="subtitle">每一筆，不只是路線；是志工一步一步走進社區留下的足跡。</div></div><div class="counter" id="counter">01 / 25</div></header>
-<main><section class="stage" id="stage"></section><div class="controls"><button class="btn" id="prev">‹ 上一里</button><button class="btn primary" id="play">▶ 開始播放</button><button class="btn" id="next">下一里 ›</button><button class="btn" id="restart">↻ 重播本里</button><button class="btn" id="revealNow">⚡ 立即全亮</button><button class="btn" id="loop">⟳ 循環播放</button><button class="btn" id="full">全螢幕</button></div><div class="progress"><i id="progress"></i></div></main>
+<header>
+  <div>
+    <div class="eyebrow">大同區健康服務中心 ｜ 115年度社區密度調查</div>
+    <div class="title">這一年，我們走過的路</div>
+    <div class="subtitle">每一筆，不只是路線；是志工一步一步走進社區留下的足跡。</div>
+  </div>
+  <div class="counter" id="counter">全區 25 里</div>
+</header>
+<main>
+  <section class="stage" id="stage"></section>
+  <div class="controls">
+    <button class="btn" id="toOverview">🗺 全區 25 里</button>
+    <button class="btn" id="prev">‹ 上一里</button>
+    <button class="btn primary" id="play">▶ 開始播放</button>
+    <button class="btn" id="next">下一里 ›</button>
+    <button class="btn" id="restart">↻ 重播本里</button>
+    <button class="btn" id="revealNow">⚡ 立即全亮</button>
+    <button class="btn" id="loop">⟳ 循環播放</button>
+    <button class="btn" id="full">全螢幕</button>
+  </div>
+  <div class="progress"><i id="progress"></i></div>
+</main>
 <script>
 const MAPS=[["A00", "大有里"], ["A01", "民權里"], ["A02", "永樂里"], ["A03", "玉泉里"], ["A10", "光能里"], ["A11", "老師里"], ["A12", "至聖里"], ["A13", "延平里"], ["A20", "保安里"], ["A21", "南芳里"], ["A22", "建功里"], ["A23", "建明里"], ["A30", "建泰里"], ["A31", "星明里"], ["A32", "重慶里"], ["A33", "國順里"], ["B00", "國慶里"], ["B01", "揚雅里"], ["B02", "斯文里"], ["B03", "景星里"], ["B10", "朝陽里"], ["B11", "隆和里"], ["B12", "蓬萊里"], ["B13", "鄰江里"], ["B20", "雙連里"]];
 const COLORS={"orange": "#F29A62", "yellow": "#E7D94E", "green": "#74D65B", "cyan": "#65CBD8", "blue": "#536FD8", "purple": "#AD7BE6", "pink": "#EF78B2"};
@@ -65,23 +137,52 @@ let idx=0,timer=null,step=0,loopMode=false,session=0,subTimers=[];
 function colorName(c){return {orange:'橘色',yellow:'黃色',green:'綠色',cyan:'青色',blue:'藍色',purple:'紫色',pink:'粉紅色'}[c]||c}
 function mapSrc(name){return `assets/maps/${encodeURIComponent(name)}.jpg`}
 
+function overviewMarkup(){
+  return `<section class="overview-view active" id="overview">
+    <div class="overview-side">
+      <div class="eyebrow">115年度社區密度調查</div>
+      <h2>大同區全區 25 里</h2>
+      <div class="desc">一進場先看見全區 25 個里別，依序點亮每一里後，再帶入該里的手工版路線地圖。點選任一里別也可直接進入查看。</div>
+      <div class="active-badge" id="overviewStatus"><i></i><span id="overviewStatusText">準備點亮：大有里</span></div>
+    </div>
+    <div class="district-board">
+      <svg class="district-map-bg" viewBox="0 0 800 500" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M120,40 L680,40 L740,220 L620,455 L180,455 L65,250 Z" fill="none" stroke="#8b7d6b" stroke-width="3" stroke-dasharray="8 6"/>
+        <line x1="180" y1="40" x2="180" y2="455" stroke="#8b7d6b" stroke-width="1.5"/>
+        <line x1="320" y1="40" x2="320" y2="455" stroke="#8b7d6b" stroke-width="1.5"/>
+        <line x1="460" y1="40" x2="460" y2="455" stroke="#8b7d6b" stroke-width="1.5"/>
+        <line x1="600" y1="40" x2="600" y2="455" stroke="#8b7d6b" stroke-width="1.5"/>
+        <line x1="65" y1="145" x2="740" y2="145" stroke="#8b7d6b" stroke-width="1.5"/>
+        <line x1="65" y1="250" x2="740" y2="250" stroke="#8b7d6b" stroke-width="1.5"/>
+        <line x1="65" y1="355" x2="740" y2="355" stroke="#8b7d6b" stroke-width="1.5"/>
+      </svg>
+      <div class="district-grid" id="districtGrid">
+        ${MAPS.map(([key,name],i)=>`<button type="button" class="boro-node" data-idx="${i}" data-key="${key}" title="前往${name}手工地圖">
+          <span class="code">${key}</span>
+          <span class="bname">${name}</span>
+        </button>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
 function card([key,name],i){
   const src=mapSrc(name);
-  return `<article class="map-card ${i===0?'active':''}" data-i="${i}">
+  return `<article class="map-card" data-i="${i}">
     <div class="side">
       <div class="eyebrow">115年度社區密度調查</div>
       <h2>${name}</h2>
-      <div class="sub">${String(i+1).padStart(2,'0')} / 25 ｜ 足跡正在亮起</div>
+      <div class="sub">${String(i+1).padStart(2,'0')} / 25 ｜ 手工版足跡點亮</div>
       <div class="hint">原始手繪地圖保留。<br>路線一筆一筆點亮，<br>走過的足跡會留下。</div>
     </div>
     <div class="map-wrap">
       <div class="map-frame" id="frame-${i}" data-map="${key}" data-name="${name}">
-        <img class="map-original" src="${src}" alt="${name}地圖" decoding="async" loading="${i===0?'eager':'lazy'}">
+        <img class="map-original" src="${src}" alt="${name}手工地圖" decoding="async" loading="${i===0?'eager':'lazy'}">
         <img class="map-base" src="${src}" alt="${name}底圖" decoding="async" loading="${i===0?'eager':'lazy'}">
         <div class="fog-mask"><span class="stage-title">${name}</span></div>
         <div class="route-canvas-box" id="layers-${i}"></div>
         <div class="route-tag" id="tag-${i}"><span class="dot"></span><span id="tagText-${i}">足跡</span></div>
-        <div class="img-error-tip">找不到地圖圖片<br><code>assets/maps/${name}.jpg</code></div>
+        <div class="img-error-tip">找不到手工地圖圖片<br><code>assets/maps/${name}.jpg</code></div>
       </div>
     </div>
     <div class="side right-hint">
@@ -90,9 +191,19 @@ function card([key,name],i){
   </article>`;
 }
 
-stage.innerHTML=MAPS.map(card).join('')+`<section class="final" id="final"><div class="celebrate" id="celebrate"></div><div class="final-inner"><div class="eyebrow">115年度社區密度調查</div><h2>謝謝你們</h2><p>25個里，一次又一次的社區密度調查。<br>謝謝每一位志工，把防疫工作一步一步走進社區。</p><div class="big">這些線，都是你們留下來的。</div><div class="thanks">辛苦了。這一年，謝謝有你們。</div></div></section>`;
+stage.innerHTML=overviewMarkup()+MAPS.map(card).join('')+`<section class="final" id="final"><div class="celebrate" id="celebrate"></div><div class="final-inner"><div class="eyebrow">115年度社區密度調查</div><h2>謝謝你們</h2><p>25個里，一次又一次的社區密度調查。<br>謝謝每一位志工，把防疫工作一步一步走進社區。</p><div class="big">這些線，都是你們留下來的。</div><div class="thanks">辛苦了。這一年，謝謝有你們。</div></div></section>`;
 
+const overviewEl=document.getElementById('overview');
+const boroNodes=[...document.querySelectorAll('.boro-node')];
 const cards=[...document.querySelectorAll('.map-card')];
+
+boroNodes.forEach(node=>{
+  node.addEventListener('click',()=>{
+    const targetIdx=Number(node.dataset.idx)||0;
+    idx=targetIdx;
+    startPlay();
+  });
+});
 
 function rgbToHsv(r,g,b){
   r/=255;g/=255;b/=255;
@@ -182,7 +293,7 @@ function extractColorLayers(cardEl){
   });
 }
 
-function backgroundPreload(startIndex=1){
+function backgroundPreload(startIndex=0){
   let i=startIndex;
   function nextBatch(){
     if(i>=cards.length)return;
@@ -203,7 +314,7 @@ function backgroundPreload(startIndex=1){
     i++;
     setTimeout(nextBatch,120);
   }
-  setTimeout(nextBatch,600);
+  setTimeout(nextBatch,500);
 }
 
 function orient(c){
@@ -214,7 +325,7 @@ function orient(c){
   frame.classList.add(r>1.18?'landscape':r<.84?'portrait':'square');
 }
 
-cards.forEach((c,i)=>{
+cards.forEach(c=>{
   const img=c.querySelector('.map-original');
   const frame=c.querySelector('.map-frame');
   img.addEventListener('error',()=>{
@@ -225,7 +336,6 @@ cards.forEach((c,i)=>{
     if(frame)frame.classList.remove('img-error');
     orient(c);
     extractColorLayers(c);
-    if(i===0&&idx===0&&!timer)startPlay();
   };
   if(img.complete&&img.naturalWidth)onReady();
   else img.addEventListener('load',onReady,{once:true});
@@ -252,10 +362,46 @@ function resetLayers(){
   });
 }
 
+function highlightOverviewNode(targetIdx){
+  boroNodes.forEach((n,k)=>{
+    n.classList.remove('current');
+    if(k<targetIdx)n.classList.add('lit');
+    else if(k===targetIdx)n.classList.add('lit','current');
+  });
+  const statusText=document.getElementById('overviewStatusText');
+  if(statusText&&MAPS[targetIdx]){
+    statusText.textContent=`正在點亮：${MAPS[targetIdx][1]}（${String(targetIdx+1).padStart(2,'0')} / 25）`;
+  }
+}
+
+function showOverview(targetIdx=idx){
+  resetLayers();
+  idx=(targetIdx+MAPS.length)%MAPS.length;
+  document.getElementById('final').classList.remove('active');
+  cards.forEach(c=>c.classList.remove('active'));
+  overviewEl.classList.add('active');
+  highlightOverviewNode(idx);
+  counter.textContent='全區 25 里';
+  progress.style.width=((idx)/25*100)+'%';
+}
+
+function show(i){
+  resetLayers();
+  idx=(i+MAPS.length)%MAPS.length;
+  overviewEl.classList.remove('active');
+  document.getElementById('final').classList.remove('active');
+  cards.forEach((c,j)=>c.classList.toggle('active',j===idx));
+  counter.textContent=String(idx+1).padStart(2,'0')+' / 25';
+  progress.style.width=((idx)/24*100)+'%';
+  orient(cards[idx]);
+  extractColorLayers(cards[idx]);
+}
+
 function revealAllCurrent(){
   clearTimer();
   const frame=document.getElementById('frame-'+idx);
   const tag=document.getElementById('tag-'+idx);
+  overviewEl.classList.remove('active');
   document.getElementById('final').classList.remove('active');
   cards.forEach((c,j)=>c.classList.toggle('active',j===idx));
   extractColorLayers(cards[idx]);
@@ -272,15 +418,22 @@ function revealAllCurrent(){
   progress.style.width=((idx+1)/25*100)+'%';
 }
 
-function show(i){
+// 完整演出流程：先在全區地圖點亮第 idx 里別 -> 再帶入該里手工版地圖點燈
+function startSequenceFromOverview(targetIdx=idx){
   resetLayers();
-  idx=(i+MAPS.length)%MAPS.length;
+  idx=(targetIdx+MAPS.length)%MAPS.length;
+  const currentSession=session;
   document.getElementById('final').classList.remove('active');
-  cards.forEach((c,j)=>c.classList.toggle('active',j===idx));
-  counter.textContent=String(idx+1).padStart(2,'0')+' / 25';
-  progress.style.width=((idx)/24*100)+'%';
-  orient(cards[idx]);
-  extractColorLayers(cards[idx]);
+  cards.forEach(c=>c.classList.remove('active'));
+  overviewEl.classList.add('active');
+  counter.textContent=`全區 · ${String(idx+1).padStart(2,'0')} / 25`;
+  highlightOverviewNode(idx);
+
+  // 先讓全區里別燈號亮起 1.05 秒，再帶入該里的手工版地圖
+  timer=setTimeout(()=>{
+    if(currentSession!==session)return;
+    startPlay();
+  },1050);
 }
 
 function startPlay(){
@@ -288,6 +441,7 @@ function startPlay(){
   const currentSession=session;
   const mapName=MAPS[idx][1];
   const frame=document.getElementById('frame-'+idx);
+  overviewEl.classList.remove('active');
   document.getElementById('final').classList.remove('active');
   cards.forEach((c,j)=>c.classList.toggle('active',j===idx));
   counter.textContent=String(idx+1).padStart(2,'0')+' / 25';
@@ -299,7 +453,7 @@ function startPlay(){
     const tag=document.getElementById('tag-'+idx);
     if(tag){
       tag.querySelector('.dot').style.color='#f29a62';
-      document.getElementById('tagText-'+idx).textContent=mapName+' · 115年度調查足跡';
+      document.getElementById('tagText-'+idx).textContent=mapName+' · 手工版調查足跡';
       tag.classList.add('on');
     }
     if(frame)frame.classList.add('revealed');
@@ -307,8 +461,7 @@ function startPlay(){
     timer=setTimeout(()=>{
       if(currentSession!==session)return;
       if(idx<MAPS.length-1){
-        show(idx+1);
-        startPlay();
+        startSequenceFromOverview(idx+1);
       }else{
         showFinal();
       }
@@ -347,7 +500,7 @@ function startPlay(){
     timer=setTimeout(tick,1050);
   }
 
-  timer=setTimeout(tick,550);
+  timer=setTimeout(tick,500);
 }
 
 function finishMap(currentSession){
@@ -362,12 +515,7 @@ function finishMap(currentSession){
   timer=setTimeout(()=>{
     if(currentSession!==session)return;
     if(idx<MAPS.length-1){
-      show(idx+1);
-      const nextSession=session;
-      const nextId=setTimeout(()=>{
-        if(nextSession===session)startPlay();
-      },350);
-      subTimers.push(nextId);
+      startSequenceFromOverview(idx+1);
     }else{
       showFinal();
     }
@@ -377,6 +525,7 @@ function finishMap(currentSession){
 function showFinal(){
   const currentSession=session;
   if(timer){clearTimeout(timer);timer=null}
+  overviewEl.classList.remove('active');
   cards.forEach(c=>c.classList.remove('active'));
   document.getElementById('final').classList.add('active');
   counter.textContent='25 / 25';
@@ -385,12 +534,8 @@ function showFinal(){
   if(loopMode){
     timer=setTimeout(()=>{
       if(currentSession!==session)return;
-      show(0);
-      const loopSession=session;
-      const loopId=setTimeout(()=>{
-        if(loopSession===session)startPlay();
-      },900);
-      subTimers.push(loopId);
+      boroNodes.forEach(n=>n.classList.remove('lit','current'));
+      startSequenceFromOverview(0);
     },9000);
   }
 }
@@ -418,10 +563,11 @@ function celebrate(){
   }
 }
 
-document.getElementById('play').onclick=startPlay;
+document.getElementById('toOverview').onclick=()=>showOverview(idx);
+document.getElementById('play').onclick=()=>startSequenceFromOverview(idx);
 document.getElementById('restart').onclick=startPlay;
-document.getElementById('prev').onclick=()=>show(idx-1);
-document.getElementById('next').onclick=()=>show(idx+1);
+document.getElementById('prev').onclick=()=>startSequenceFromOverview((idx-1+MAPS.length)%MAPS.length);
+document.getElementById('next').onclick=()=>startSequenceFromOverview((idx+1)%MAPS.length);
 document.getElementById('revealNow').onclick=revealAllCurrent;
 document.getElementById('loop').onclick=function(){
   loopMode=!loopMode;
@@ -429,10 +575,9 @@ document.getElementById('loop').onclick=function(){
   this.textContent=loopMode?'⟳ 循環播放：開':'⟳ 循環播放';
 };
 document.getElementById('full').onclick=()=>document.documentElement.requestFullscreen?.();
-show(0);
-if(cards[0]?.querySelector('.map-original')?.complete&&cards[0]?.querySelector('.map-original')?.naturalWidth){
-  extractColorLayers(cards[0]);
-  startPlay();
-}
-backgroundPreload(1);
+
+// 一進場即呈現大同區全區 25 里地圖，並開始依序點亮里別 -> 帶入手工版地圖
+showOverview(0);
+startSequenceFromOverview(0);
+backgroundPreload(0);
 </script></body></html>
